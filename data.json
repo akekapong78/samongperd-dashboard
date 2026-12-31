@@ -1,0 +1,320 @@
+{
+  "channel_name": "สมองเปิด",
+  "handle": "@SamongPerd",
+  "sheet_id": "1xfE8VDXWVaXftjxNCh_-3cXPwnEKcNdVh0e0Ln6PUig",
+  "sheet_url": "https://docs.google.com/spreadsheets/d/1xfE8VDXWVaXftjxNCh_-3cXPwnEKcNdVh0e0Ln6PUig/edit",
+  "updated_at": "2026-12-31 14:24 TH",
+  "channels": {
+    "youtube": {
+      "name": "สมองเปิด",
+      "handle": "@samongperd-th",
+      "url": "https://www.youtube.com/@samongperd-th",
+      "status": "connected",
+      "subs": 0,
+      "goal_subs_t1": 500,
+      "goal_subs_t2": 1000
+    },
+    "facebook": {
+      "name": "สมองเปิด",
+      "handle": "Page ID: 1564945080046314",
+      "url": "https://www.facebook.com/reel/2702240390212594/",
+      "status": "connected",
+      "followers": 2,
+      "days_active": 1,
+      "goal_days": 30
+    },
+    "tiktok": {
+      "name": "สมองเปิด",
+      "handle": "@samongperd",
+      "url": "https://www.tiktok.com/@samongperd",
+      "status": "connected",
+      "mode": "inbox",
+      "followers": 0,
+      "goal_followers": 1000,
+      "stats_sync": "tiktok_error:scope_not_authorized"
+    }
+  },
+  "videos": [
+    {
+      "ep": "EP01",
+      "date": "2026-12-31",
+      "title": "ทำไมไดโนเสาร์ถึงออกลูกเป็นไข่",
+      "category": "วิทยาศาสตร์/ดึกดำบรรพ์",
+      "yt_id": "eLCNa-GgGbE",
+      "yt_views": 4,
+      "yt_likes": 0,
+      "yt_comments": 0,
+      "yt_status": "public",
+      "yt_url": "https://youtube.com/shorts/eLCNa-GgGbE",
+      "fb_id": "2702240390212594",
+      "fb_views": 5,
+      "fb_likes": 2,
+      "fb_comments": 0,
+      "fb_status": "published",
+      "fb_url": "https://www.facebook.com/reel/2702240390212594/",
+      "tt_views": 0,
+      "tt_likes": 0,
+      "tt_status": "published",
+      "tt_url": "https://www.tiktok.com/@samongperd/video/7725354487799483655",
+      "tt_id": "7725354487799483655"
+    }
+  ],
+  "topics": [
+    {
+      "id": "T001",
+      "date": "2026-12-31",
+      "title": "ทำไมไดโนเสาร์ถึงออกลูกเป็นไข่",
+      "category": "วิทยาศาสตร์/ดึกดำบรรพ์",
+      "status": "published",
+      "affiliate": "หนังสือไดโนเสาร์ / ไข่จำลอง",
+      "notes": "EP.1 ขึ้นสาธารณะครบ 3 ช่องแล้ว"
+    },
+    {
+      "id": "T002",
+      "date": "2027-01-01",
+      "title": "ทำไมหมาถึงชอบกระโดดเกาะคน",
+      "category": "พฤติกรรมสัตว์",
+      "status": "planned",
+      "affiliate": "ของเล่นหมา / ขนมฝึกสุนัข",
+      "notes": "รีเมกสไตล์ น้องสมองเปิด×ปิด + ภาพ AI"
+    },
+    {
+      "id": "T003",
+      "date": "2027-01-02",
+      "title": "ปลาหมึกมีหัวใจ 3 ดวง แต่หยุดเต้นทุกครั้งที่ว่ายน้ำ",
+      "category": "เรื่องจริงสุดแปลก",
+      "status": "planned",
+      "affiliate": "สารานุกรมสัตว์ / ตุ๊กตาปลาหมึก",
+      "notes": ""
+    },
+    {
+      "id": "T004",
+      "date": "2027-01-03",
+      "title": "ทำไมพระเอกอนิเมะต้องนั่งริมหน้าต่างแถวหลังสุด",
+      "category": "เบื้องหลังอนิเมะ",
+      "status": "planned",
+      "affiliate": "ฟิกเกอร์ / สมุดวาดการ์ตูน",
+      "notes": ""
+    },
+    {
+      "id": "T005",
+      "date": "2027-01-04",
+      "title": "เสียงหักนิ้วดังกร๊อบ จริงๆ กระดูกไม่ได้ชนกัน",
+      "category": "วิทยาศาสตร์ร่างกาย",
+      "status": "planned",
+      "affiliate": "ลูกบอลบีบคลายเครียด",
+      "notes": ""
+    },
+    {
+      "id": "T006",
+      "date": "2027-01-05",
+      "title": "กล้วยหอมมีกัมมันตรังสี กินกี่ลูกถึงจะเรืองแสง",
+      "category": "วิทยาศาสตร์ใกล้ตัว",
+      "status": "planned",
+      "affiliate": "กล้วยอบกรอบ / ชุดทดลองวิทย์",
+      "notes": ""
+    },
+    {
+      "id": "T007",
+      "date": "2027-01-06",
+      "title": "สงครามที่กองทัพปืนกลแพ้ให้กับนกอีมู",
+      "category": "ประวัติศาสตร์สุดฮา",
+      "status": "planned",
+      "affiliate": "หนังสือประวัติศาสตร์โลก",
+      "notes": ""
+    },
+    {
+      "id": "T008",
+      "date": "2027-01-07",
+      "title": "ทำไมแมวถึงคลั่งกล่องกระดาษมากกว่าที่นอนแพงๆ",
+      "category": "พฤติกรรมสัตว์",
+      "status": "planned",
+      "affiliate": "บ้านกล่องแมว / ของเล่นแมว",
+      "notes": ""
+    },
+    {
+      "id": "T009",
+      "date": "2027-01-08",
+      "title": "ทำไมฉลามถึงแก่กว่าต้นไม้และวงแหวนดาวเสาร์",
+      "category": "โลกและอวกาศ",
+      "status": "planned",
+      "affiliate": "โคมไฟดาวเสาร์ / โมเดลสุริยะ",
+      "notes": ""
+    },
+    {
+      "id": "T010",
+      "date": "2027-01-09",
+      "title": "น้ำผึ้ง 3,000 ปีในสุสานฟาโรห์ยังกินได้จริงเหรอ",
+      "category": "ประวัติศาสตร์",
+      "status": "planned",
+      "affiliate": "น้ำผึ้งป่าแท้ / ขวดโหล",
+      "notes": ""
+    },
+    {
+      "id": "T011",
+      "date": "2027-01-10",
+      "title": "ความลับผลปีศาจ 2 ลูกที่คนดูอนิเมะอาจโดนหลอก",
+      "category": "ทฤษฎีอนิเมะ",
+      "status": "planned",
+      "affiliate": "พวงกุญแจ / เสื้อลายอนิเมะ",
+      "notes": ""
+    },
+    {
+      "id": "T012",
+      "date": "2027-01-11",
+      "title": "ทำไมเราถึงสะดุ้งเหมือนตกจากที่สูงตอนกำลังจะหลับ",
+      "category": "วิทยาศาสตร์ร่างกาย",
+      "status": "planned",
+      "affiliate": "หมอนสุขภาพ / มาส์กปิดตา",
+      "notes": ""
+    },
+    {
+      "id": "T013",
+      "date": "2027-01-12",
+      "title": "ทำไมจิ้งจกถึงสลัดหางทิ้งแล้วหางยังดิ้นได้อยู่",
+      "category": "พฤติกรรมสัตว์",
+      "status": "planned",
+      "affiliate": "สเปรย์ไล่จิ้งจกธรรมชาติ",
+      "notes": ""
+    },
+    {
+      "id": "T014",
+      "date": "2027-01-13",
+      "title": "ทำไมปุ่ม F กับ J บนคีย์บอร์ดต้องมีขีดนูน",
+      "category": "ของใกล้ตัว",
+      "status": "planned",
+      "affiliate": "คีย์บอร์ดไร้สาย / แผ่นรองเมาส์",
+      "notes": ""
+    }
+  ],
+  "monetization": [
+    {
+      "id": "M01",
+      "phase": "Phase 0",
+      "task": "สร้าง Gmail แยกเฉพาะช่อง + เปิด 2FA",
+      "status": "done",
+      "platform": "All",
+      "notes": "samongperd.studio@gmail.com"
+    },
+    {
+      "id": "M02",
+      "phase": "Phase 0",
+      "task": "สร้าง 3 ช่อง + อัปโหลด Brand Kit น้องสมองเปิด",
+      "status": "done",
+      "platform": "All",
+      "notes": "YT @samongperd-th / FB สมองเปิด / TT @samongperd"
+    },
+    {
+      "id": "M03",
+      "phase": "Phase 0",
+      "task": "YouTube: ตั้ง not made for kids + Verify เบอร์มือถือ",
+      "status": "done",
+      "platform": "YouTube",
+      "notes": "พร้อมใส่ปก & คลิปยาว"
+    },
+    {
+      "id": "M04",
+      "phase": "Phase 0",
+      "task": "TikTok: คงสถานะ Personal/Creator (ห้าม Business)",
+      "status": "done",
+      "platform": "TikTok",
+      "notes": "ไม่โดนจำกัด reach"
+    },
+    {
+      "id": "M05",
+      "phase": "Phase 1",
+      "task": "เชื่อม YouTube Data API v3 + OAuth token",
+      "status": "done",
+      "platform": "YouTube",
+      "notes": "ผ่าน 200 OK"
+    },
+    {
+      "id": "M06",
+      "phase": "Phase 1",
+      "task": "เชื่อม Facebook Meta Graph API + Page Token",
+      "status": "done",
+      "platform": "Facebook",
+      "notes": "ผ่าน 200 OK"
+    },
+    {
+      "id": "M07",
+      "phase": "Phase 1",
+      "task": "เชื่อม TikTok Content Posting API (inbox)",
+      "status": "done",
+      "platform": "TikTok",
+      "notes": "ผ่าน 200 OK"
+    },
+    {
+      "id": "M08",
+      "phase": "Phase 2",
+      "task": "อัปโหลดทดสอบ EP.1 และเปิด Public ครบ 3 ช่อง",
+      "status": "done",
+      "platform": "All",
+      "notes": "ทำไมไดโนเสาร์ถึงออกลูกเป็นไข่"
+    },
+    {
+      "id": "M09",
+      "phase": "Phase 3",
+      "task": "ลงคลิปวันละ 1 คลิป เวลา 18:00 น. ให้ครบ 30 คลิป",
+      "status": "in_progress",
+      "platform": "All",
+      "notes": "1 / 30 คลิป"
+    },
+    {
+      "id": "M10",
+      "phase": "Phase 3",
+      "task": "รวม 5 คลิปสั้นปังสุดเป็นคลิปยาว YouTube 16:9 สัปดาห์ละ 1 คลิป",
+      "status": "todo",
+      "platform": "YouTube",
+      "notes": "ทางลัดเก็บ 4,000 ชม."
+    },
+    {
+      "id": "M11",
+      "phase": "Phase 4",
+      "task": "TikTok Shop Affiliate: สมัคร Seller Center (0 ฟอล) หรือครบ 1,000 ฟอล",
+      "status": "todo",
+      "platform": "TikTok",
+      "notes": "ค่าคอม 5-30%"
+    },
+    {
+      "id": "M12",
+      "phase": "Phase 4",
+      "task": "TikTok App Review (Production) เพื่อเปิด direct auto-public",
+      "status": "todo",
+      "platform": "TikTok",
+      "notes": "กรอก Terms/Privacy + คลิปเดโม"
+    },
+    {
+      "id": "M13",
+      "phase": "Phase 4",
+      "task": "Facebook: เพจครบ 30 วัน + Page Recommendation สีเขียว",
+      "status": "todo",
+      "platform": "Facebook",
+      "notes": "รอคำเชิญ Content Monetization"
+    },
+    {
+      "id": "M14",
+      "phase": "Phase 4",
+      "task": "Facebook: ผูก Payout Account + SWIFT Code + กรอกภาษี W-8BEN",
+      "status": "todo",
+      "platform": "Facebook",
+      "notes": "ใส่เลขบัตร ปชช. 13 หลัก"
+    },
+    {
+      "id": "M15",
+      "phase": "Phase 4",
+      "task": "YouTube YPP: ครบ 500 ซับ (+3M Shorts/3,000 ชม.) → 1,000 ซับ (+10M/4,000 ชม.)",
+      "status": "todo",
+      "platform": "YouTube",
+      "notes": "ด่านแรก/ด่านเต็ม"
+    },
+    {
+      "id": "M16",
+      "phase": "Phase 4",
+      "task": "YouTube: เชื่อม Google AdSense + PIN ($10) + W-8BEN + ธนาคารไทย",
+      "status": "todo",
+      "platform": "YouTube",
+      "notes": "โอนอัตโนมัติเมื่อครบ $100"
+    }
+  ]
+}

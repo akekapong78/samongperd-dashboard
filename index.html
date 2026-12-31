@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สมองเปิด (@SamongPerd) — Studio Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#080c1f', 900: '#0d122e', 800: '#131a3a', 700: '#1d2752' },
+            cyanx: '#38d9f5',
+            pinkx: '#ff6b9d',
+            goldx: '#ffd21f',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: radial-gradient(circle at top right, #18204d 0%, #0b1026 55%, #070a19 100%); color: #eef2ff; }
+    .glass { background: rgba(19, 26, 58, 0.86); border: 1px solid rgba(56, 217, 245, 0.22); backdrop-filter: blur(12px); }
+    .neon-pill { background: linear-gradient(135deg, rgba(56,217,245,.18), rgba(255,107,157,.18)); border: 1px solid rgba(56,217,245,.38); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="max-w-6xl mx-auto px-4 py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl neon-pill">🧠</div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">สมองเปิด <span class="text-cyanx font-mono text-base">@SamongPerd</span></h1>
+            <span id="dbBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">Snapshot Mode</span>
+          </div>
+          <p class="text-xs text-slate-300 mt-0.5">คู่หู น้องสมองเปิด × น้องสมองปิด • อัปเดตล่าสุด: <span id="updatedAt" class="text-goldx font-mono">—</span></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="refreshBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-navy-700 text-cyanx border border-cyanx/35 hover:bg-cyanx/15 transition">
+          🔄 ซิงก์ข้อมูล
+        </button>
+        <button id="dbConfigBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-goldx/15 text-goldx border border-goldx/40 hover:bg-goldx/25 transition">
+          ⚙️ ตั้งค่า DB
+        </button>
+        <a id="sheetLink" href="#" target="_blank" rel="noopener"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/30 transition">
+          📊 เปิด Google Sheet
+        </a>
+        <button id="exportAllBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-navy-700 text-slate-200 border border-slate-600/50 hover:border-cyanx transition">
+          💾 JSON
+        </button>
+      </div>
+    </header>
+
+    <!-- Setup Banner when Apps Script DB URL not connected yet -->
+    <div id="dbBanner" class="hidden rounded-2xl p-4 bg-amber-500/10 border border-amber-400/35 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div>
+        <strong class="text-amber-300">ยังไม่ได้เชื่อมต่อ Google Sheet Live DB:</strong>
+        <span class="text-slate-200"> ตอนนี้หน้าเว็บแสดงข้อมูล Snapshot เท่านั้น — วาง URL จาก Google Apps Script เพื่อเปิดใช้ CRUD ตรงลง Google Sheet อัตโนมัติ 100%</span>
+      </div>
+      <button onclick="openDbModal()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-navy-950 font-bold hover:opacity-90 shrink-0">
+        เชื่อมต่อเลย (2 นาที)
+      </button>
+    </div>
+
+    <!-- Tab Navigation -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist">
+      <button data-tab="overview" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition">📊 ภาพรวมระบบ</button>
+      <button data-tab="videos" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition">🎬 ยอดวิวรายคลิป</button>
+      <button data-tab="topics" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition">🗂️ คิวหัวข้อ (CRUD)</button>
+      <button data-tab="monetization" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition">💰 แผนสร้างรายได้</button>
+    </nav>
+
+    <!-- Tab 1: Overview -->
+    <section id="tab-overview" class="tab-panel space-y-5">
+      <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="glass rounded-2xl p-5 lg:col-span-2 space-y-4">
+          <h2 class="text-sm font-semibold text-goldx">ยอดวิวแยกตามแพลตฟอร์ม</h2>
+          <div id="platformBars" class="space-y-4"></div>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-semibold text-cyanx">สถานะการเชื่อมต่อ API</h2>
+          <div id="apiHealth" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-pinkx">คิวคลิปถัดไปที่พร้อมผลิต</h2>
+          <button onclick="switchTab('topics')" class="text-xs text-cyanx hover:underline">จัดการทั้งหมด →</button>
+        </div>
+        <div id="nextTopics" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Videos -->
+    <section id="tab-videos" class="tab-panel hidden space-y-4">
+      <div class="glass rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">สรุปยอดวิว & Engagement รายคลิป (Auto-Sync)</h2>
+            <p class="text-xs text-slate-400">ดึงอัตโนมัติผ่าน API ทั้ง YouTube, Facebook และ TikTok (ไม่ต้องกรอกมือ) <span id="ttSyncHint" class="text-amber-300"></span></p>
+          </div>
+          <input id="videoSearch" type="text" placeholder="ค้นหาชื่อคลิป..."
+            class="px-3 py-2 rounded-xl text-xs bg-navy-950 border border-slate-700 focus:border-cyanx focus:outline-none w-full sm:w-56" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="text-xs uppercase text-slate-400 border-b border-slate-700/70">
+              <tr>
+                <th class="py-2.5 pr-3">EP</th>
+                <th class="py-2.5 pr-3">วันที่</th>
+                <th class="py-2.5 pr-3 min-w-[200px]">ชื่อคลิป</th>
+                <th class="py-2.5 px-2 text-right">YT วิว</th>
+                <th class="py-2.5 px-2 text-right">FB วิว</th>
+                <th class="py-2.5 px-2 text-right">TT วิว</th>
+                <th class="py-2.5 px-2 text-right text-goldx">รวม</th>
+                <th class="py-2.5 pl-3">ลิงก์</th>
+              </tr>
+            </thead>
+            <tbody id="videosBody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Topic Queue CRUD -->
+    <section id="tab-topics" class="tab-panel hidden space-y-4">
+      <div class="glass rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">คิวหัวข้อวางแผนล่วงหน้า (Live CRUD → Google Sheet)</h2>
+            <p class="text-xs text-slate-400">เพิ่ม / แก้ไข / ลบ บันทึกตรงเข้าแท็บ <code class="text-cyanx">TopicQueue</code> ใน Google Sheet ทันที</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="exportCsvBtn" class="px-3 py-2 rounded-xl text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 hover:bg-emerald-500/30 transition">
+              ⬇ Export CSV
+            </button>
+            <button id="addTopicBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyanx text-navy-950 hover:opacity-90 transition">
+              + เพิ่มหัวข้อใหม่
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="topicSearch" type="text" placeholder="ค้นหาหัวข้อ / หมวด..."
+            class="px-3 py-2 rounded-xl text-xs bg-navy-950 border border-slate-700 focus:border-cyanx focus:outline-none w-full sm:w-64" />
+          <select id="topicStatusFilter" class="px-3 py-2 rounded-xl text-xs bg-navy-950 border border-slate-700 focus:border-cyanx focus:outline-none">
+            <option value="all">สถานะทั้งหมด</option>
+            <option value="planned">planned (รอผลิต)</option>
+            <option value="in_progress">in_progress (กำลังผลิต)</option>
+            <option value="ready">ready (พร้อมลง)</option>
+            <option value="published">published (ลงแล้ว)</option>
+            <option value="skipped">skipped (ข้าม)</option>
+          </select>
+        </div>
+
+        <div id="topicsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Monetization -->
+    <section id="tab-monetization" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="monetizationMeters"></div>
+      <div class="glass rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold">Checklist แผนสร้างรายได้ (Phase 0 → Phase 4)</h2>
+          <span id="moneBadge" class="text-xs px-2.5 py-1 rounded-full bg-goldx/15 text-goldx font-semibold">0%</span>
+        </div>
+        <div id="moneList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Topic Add/Edit Modal -->
+  <div id="topicModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-4 z-50">
+    <div class="glass rounded-2xl p-5 w-full max-w-md space-y-4 border border-cyanx/40">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-base font-bold text-cyanx">เพิ่มหัวข้อใหม่</h3>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <form id="topicForm" class="space-y-3 text-xs">
+        <input type="hidden" id="fId" />
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block space-y-1">
+            <span class="text-slate-300">วันที่วางแผนลง</span>
+            <input id="fDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyanx focus:outline-none" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-slate-300">สถานะ</span>
+            <select id="fStatus" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyanx focus:outline-none">
+              <option value="planned">planned</option>
+              <option value="in_progress">in_progress</option>
+              <option value="ready">ready</option>
+              <option value="published">published</option>
+              <option value="skipped">skipped</option>
+            </select>
+          </label>
+        </div>
+        <label class="block space-y-1">
+          <span class="text-slate-300">ชื่อหัวข้อคลิป *</span>
+          <input id="fTitle" type="text" required placeholder="เช่น ทำไมฟ้าถึงเป็นสีฟ้า..." class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyanx focus:outline-none" />
+        </label>
+        <label class="block space-y-1">
+          <span class="text-slate-300">หมวดหมู่</span>
+          <input id="fCategory" type="text" placeholder="วิทยาศาสตร์ / พฤติกรรมสัตว์ / ประวัติศาสตร์" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyanx focus:outline-none" />
+        </label>
+        <label class="block space-y-1">
+          <span class="text-slate-300">ไอเดียปักตะกร้า TikTok Affiliate</span>
+          <input id="fAffiliate" type="text" placeholder="สินค้าที่เข้ากับเรื่องในคลิป" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyanx focus:outline-none" />
+        </label>
+        <label class="block space-y-1">
+          <span class="text-slate-300">หมายเหตุ</span>
+          <textarea id="fNotes" rows="2" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyanx focus:outline-none"></textarea>
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-xl border border-slate-600 hover:bg-navy-700">ยกเลิก</button>
+          <button type="submit" id="saveTopicBtn" class="px-4 py-2 rounded-xl bg-cyanx text-navy-950 font-bold hover:opacity-90">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Sheet DB Settings Modal -->
+  <div id="dbModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-4 z-50">
+    <div class="glass rounded-2xl p-5 w-full max-w-md space-y-4 border border-goldx/40">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-goldx">⚙️ เชื่อมต่อ Google Sheet Live DB</h3>
+        <button id="closeDbModalBtn" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <div class="text-xs text-slate-300 space-y-1.5 bg-navy-950/70 p-3 rounded-xl border border-slate-800">
+        <div>1. เปิด Google Sheet → <b>Extensions → Apps Script</b></div>
+        <div>2. วางโค้ดจาก <code class="text-cyanx">studio/gsheet_backend/Code.gs</code></div>
+        <div>3. กด <b>Deploy → New deployment → Web app</b> (Execute as: <b>Me</b>, Access: <b>Anyone</b>)</div>
+        <div>4. วาง Web app URL ด้านล่างนี้ (เก็บไว้เฉพาะในเบราว์เซอร์ของคุณ ไม่หลุดขึ้น GitHub)</div>
+      </div>
+      <form id="dbForm" class="space-y-3 text-xs">
+        <label class="block space-y-1">
+          <span class="text-slate-300">Apps Script Web App URL *</span>
+          <input id="fDbUrl" type="url" required placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 focus:border-goldx focus:outline-none" />
+        </label>
+        <label class="block space-y-1">
+          <span class="text-slate-300">API Key (ถ้าตั้งไว้ใน Code.gs)</span>
+          <input id="fDbKey" type="password" placeholder="เว้นว่างได้ถ้าไม่ได้ตั้ง"
+            class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 focus:border-goldx focus:outline-none" />
+        </label>
+        <div class="flex justify-between items-center pt-2">
+          <button type="button" id="disconnectDbBtn" class="px-3 py-2 rounded-xl text-rose-300 border border-rose-500/35 hover:bg-rose-500/15">ตัดการเชื่อมต่อ</button>
+          <div class="flex gap-2">
+            <button type="button" id="cancelDbModalBtn" class="px-4 py-2 rounded-xl border border-slate-600 hover:bg-navy-700">ยกเลิก</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-goldx text-navy-950 font-bold hover:opacity-90">บันทึก & เชื่อมต่อ</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full text-xs font-semibold bg-goldx text-navy-950 shadow-xl opacity-0 pointer-events-none transition-opacity z-50"></div>
+
+  <script>
+    const DB_CFG_KEY = 'samongperd_db_cfg_v1';
+    const LS_CACHE_KEY = 'samongperd_dashboard_v1';
+    let db = null;
+    let activeTab = 'overview';
+
+    const STATUS_STYLE = {
+      planned: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+      in_progress: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+      ready: 'bg-purple-500/15 text-purple-300 border-purple-400/30',
+      published: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+      skipped: 'bg-slate-600/20 text-slate-400 border-slate-500/30',
+      todo: 'bg-slate-600/20 text-slate-300 border-slate-500/30',
+      done: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+    };
+
+    function getDbCfg() {
+      try { return JSON.parse(localStorage.getItem(DB_CFG_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function setDbCfg(url, key) {
+      localStorage.setItem(DB_CFG_KEY, JSON.stringify({ url: (url || '').trim(), key: (key || '').trim() }));
+    }
+
+    function isDbLive() {
+      return Boolean(getDbCfg().url);
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function parseDateTs(val) {
+      if (!val) return Infinity;
+      const s = String(val).replace(/\s*\([^)]*\)\s*$/, '').trim();
+      const ymd = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (ymd) return Date.UTC(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]));
+      const ts = Date.parse(s);
+      return Number.isNaN(ts) ? Infinity : ts;
+    }
+
+    function normalizeDateYMD(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const ts = parseDateTs(s);
+      if (!Number.isFinite(ts)) return s;
+      const d = new Date(ts);
+      const bkk = new Date(d.getTime() + 7 * 3600 * 1000);
+      const y = bkk.getUTCFullYear();
+      const m = String(bkk.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(bkk.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    async function dbPost(payload) {
+      const cfg = getDbCfg();
+      if (!cfg.url) return { ok: false, skipped: true };
+      const res = await fetch(cfg.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids CORS preflight on Apps Script
+        body: JSON.stringify({ ...payload, key: cfg.key || '' }),
+      });
+      return await res.json();
+    }
+
+    function updateDbBadge() {
+      const badge = document.getElementById('dbBadge');
+      const banner = document.getElementById('dbBanner');
+      if (isDbLive()) {
+        badge.textContent = '🟢 Live DB: Google Sheet';
+        badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+        banner.classList.add('hidden');
+      } else {
+        badge.textContent = 'Snapshot Mode';
+        badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30';
+        banner.classList.remove('hidden');
+      }
+    }
+
+    async function loadData(showToastMsg = false) {
+      const cfg = getDbCfg();
+      if (cfg.url) {
+        try {
+          const sep = cfg.url.includes('?') ? '&' : '?';
+          const q = `${cfg.url}${sep}action=all&key=${encodeURIComponent(cfg.key || '')}&t=${Date.now()}`;
+          const res = await fetch(q);
+          const json = await res.json();
+          if (json && json.ok) {
+            // Merge defaults for goal thresholds if missing from Sheet
+            const snap = await (await fetch('./data.json?t=' + Date.now())).json();
+            db = {
+              ...snap,
+              ...json,
+              channels: {
+                youtube: { ...snap.channels.youtube, ...(json.channels?.youtube || {}) },
+                facebook: { ...snap.channels.facebook, ...(json.channels?.facebook || {}) },
+                tiktok: { ...snap.channels.tiktok, ...(json.channels?.tiktok || {}) },
+              }
+            };
+            updateDbBadge();
+            document.getElementById('updatedAt').textContent = db.updated_at || '—';
+            document.getElementById('sheetLink').href = db.sheet_url || '#';
+            renderAll();
+            if (showToastMsg) toast('ซิงก์ข้อมูลสดจาก Google Sheet แล้ว ✅');
+            return;
+          } else {
+            toast('DB Error: ' + (json?.error || 'ไม่สามารถอ่าน Google Sheet ได้'));
+          }
+        } catch (err) {
+          toast('เชื่อมต่อ Apps Script ไม่สำเร็จ — แสดง Snapshot แทน');
+        }
+      }
+
+      // Fallback static snapshot
+      const res = await fetch('./data.json?t=' + Date.now());
+      db = await res.json();
+      try {
+        const cached = JSON.parse(localStorage.getItem(LS_CACHE_KEY) || '{}');
+        if (!cfg.url && Array.isArray(cached.topics)) db.topics = cached.topics;
+        if (!cfg.url && Array.isArray(cached.monetization)) db.monetization = cached.monetization;
+      } catch (e) {}
+      updateDbBadge();
+      document.getElementById('updatedAt').textContent = db.updated_at || '—';
+      document.getElementById('sheetLink').href = db.sheet_url || '#';
+      renderAll();
+      if (showToastMsg) toast('โหลดข้อมูล Snapshot ล่าสุดแล้ว');
+    }
+
+    function saveCache() {
+      if (!isDbLive()) {
+        try { localStorage.setItem(LS_CACHE_KEY, JSON.stringify({ topics: db.topics, monetization: db.monetization })); } catch (e) {}
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.className = `tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition ${
+          on ? 'bg-cyanx text-navy-950 shadow-lg shadow-cyanx/20' : 'glass text-slate-300 hover:text-white'
+        }`;
+      });
+    }
+
+    function renderOverview() {
+      const ytV = db.videos.reduce((s, v) => s + Number(v.yt_views || 0), 0);
+      const fbV = db.videos.reduce((s, v) => s + Number(v.fb_views || 0), 0);
+      const ttV = db.videos.reduce((s, v) => s + Number(v.tt_views || 0), 0);
+      const totalV = ytV + fbV + ttV;
+      const doneM = db.monetization.filter(m => m.status === 'done').length;
+      const pctM = db.monetization.length ? Math.round(doneM / db.monetization.length * 100) : 0;
+      const plannedCnt = db.topics.filter(t => t.status === 'planned').length;
+
+      const kpis = [
+        { label: 'ยอดวิวรวม 3 ช่อง', val: totalV.toLocaleString(), sub: `${db.videos.length} คลิปที่เผยแพร่`, color: 'text-goldx' },
+        { label: 'คิวหัวข้อรอผลิต', val: plannedCnt, sub: `จากทั้งหมด ${db.topics.length} หัวข้อ`, color: 'text-cyanx' },
+        { label: 'แผนรายได้คืบหน้า', val: `${pctM}%`, sub: `${doneM} / ${db.monetization.length} รายการ`, color: 'text-emerald-300' },
+        { label: 'ผู้ติดตาม (YT / FB)', val: `${db.channels.youtube.subs} / ${db.channels.facebook.followers}`, sub: 'อัปเดตผ่าน API', color: 'text-pinkx' },
+      ];
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <div class="glass rounded-2xl p-4 space-y-1">
+          <div class="text-xs text-slate-400">${k.label}</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums ${k.color}">${k.val}</div>
+          <div class="text-xs text-slate-400">${k.sub}</div>
+        </div>
+      `).join('');
+
+      const maxV = Math.max(1, ytV, fbV, ttV);
+      const bars = [
+        { name: 'YouTube Shorts', val: ytV, col: 'bg-rose-500' },
+        { name: 'Facebook Reels', val: fbV, col: 'bg-blue-500' },
+        { name: 'TikTok', val: ttV, col: 'bg-cyanx' },
+      ];
+      document.getElementById('platformBars').innerHTML = bars.map(b => `
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs"><span class="font-medium">${b.name}</span><span class="font-mono text-goldx">${b.val.toLocaleString()} วิว</span></div>
+          <div class="w-full h-3 rounded-full bg-navy-950 overflow-hidden"><div class="h-full ${b.col} rounded-full" style="width:${Math.max(4, Math.round(b.val / maxV * 100))}%"></div></div>
+        </div>
+      `).join('');
+
+      const ttSync = db.channels.tiktok.stats_sync || '';
+      const ttOk = ttSync === 'ok';
+      const health = [
+        { name: 'YouTube Data API v3', note: db.channels.youtube.handle, ok: true, pill: 'AUTO' },
+        { name: 'Facebook Graph API', note: db.channels.facebook.handle, ok: true, pill: 'AUTO' },
+        { name: 'TikTok Content API', note: ttOk ? 'video.list พร้อมใช้งาน' : 'Upload/Status OK (TikTok ปิด Display API แอปใหม่)', ok: true, pill: ttOk ? 'AUTO' : 'POST' },
+        { name: 'Google Sheet Live DB', note: isDbLive() ? 'เชื่อมต่อ Apps Script แล้ว' : 'ยังไม่ได้ใส่ Web App URL', ok: isDbLive(), pill: isDbLive() ? 'LIVE' : 'SETUP' },
+      ];
+      document.getElementById('apiHealth').innerHTML = health.map(h => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-navy-950/70 border border-slate-800">
+          <div class="min-w-0">
+            <div class="text-xs font-semibold truncate">${h.name}</div>
+            <div class="text-[11px] text-slate-400 truncate">${h.note}</div>
+          </div>
+          <span class="text-[11px] px-2 py-0.5 rounded-full shrink-0 ${h.ok ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">${h.pill}</span>
+        </div>
+      `).join('');
+
+      const next = db.topics
+        .filter(t => t.status === 'planned')
+        .sort((a, b) => parseDateTs(a.date) - parseDateTs(b.date))
+        .slice(0, 3);
+      document.getElementById('nextTopics').innerHTML = next.length ? next.map(t => `
+        <div class="p-3.5 rounded-xl bg-navy-950/70 border border-slate-800 space-y-1.5">
+          <div class="text-[11px] font-mono text-cyanx">${esc(normalizeDateYMD(t.date))} • ${esc(t.category)}</div>
+          <div class="text-sm font-semibold leading-snug">${esc(t.title)}</div>
+          <button onclick="copyPrompt('${esc(t.title)}')" class="text-[11px] text-goldx hover:underline">📋 คัดลอกไปสั่งผลิต</button>
+        </div>
+      `).join('') : '<div class="text-xs text-slate-400">ไม่มีหัวข้อรอผลิตแล้ว — กดเพิ่มได้ในแท็บคิวหัวข้อ</div>';
+    }
+
+    function renderVideos() {
+      const ttSync = db.channels.tiktok.stats_sync || '';
+      document.getElementById('ttSyncHint').textContent =
+        ttSync === 'ok' ? '• TikTok Sync: OK ✅' : '• (TikTok ปิด Display API/video.list สำหรับแอปใหม่แล้ว)';
+
+      const q = (document.getElementById('videoSearch').value || '').toLowerCase();
+      const rows = db.videos.filter(v => (v.title + v.category + v.ep).toLowerCase().includes(q));
+      document.getElementById('videosBody').innerHTML = rows.map(v => {
+        const tot = Number(v.yt_views || 0) + Number(v.fb_views || 0) + Number(v.tt_views || 0);
+        const ttCell = ttSync === 'ok'
+          ? Number(v.tt_views || 0).toLocaleString()
+          : `<span class="text-slate-500 text-xs" title="รอสิทธิ์ video.list">—</span>`;
+        return `
+          <tr class="hover:bg-navy-950/50">
+            <td class="py-3 pr-3 font-mono text-xs text-cyanx">${esc(v.ep)}</td>
+            <td class="py-3 pr-3 font-mono text-xs text-slate-400 whitespace-nowrap">${esc(v.date)}</td>
+            <td class="py-3 pr-3 font-medium">${esc(v.title)}<div class="text-[11px] text-slate-400">${esc(v.category)}</div></td>
+            <td class="py-3 px-2 text-right font-mono">${Number(v.yt_views || 0).toLocaleString()}</td>
+            <td class="py-3 px-2 text-right font-mono">${Number(v.fb_views || 0).toLocaleString()}</td>
+            <td class="py-3 px-2 text-right font-mono">${ttCell}</td>
+            <td class="py-3 px-2 text-right font-mono font-bold text-goldx">${tot.toLocaleString()}</td>
+            <td class="py-3 pl-3 whitespace-nowrap space-x-1.5 text-xs">
+              ${v.yt_url ? `<a href="${esc(v.yt_url)}" target="_blank" class="text-rose-400 hover:underline">YT</a>` : ''}
+              ${v.fb_url ? `<a href="${esc(v.fb_url)}" target="_blank" class="text-blue-400 hover:underline">FB</a>` : ''}
+              ${v.tt_url ? `<a href="${esc(v.tt_url)}" target="_blank" class="text-cyanx hover:underline">TT</a>` : ''}
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderTopics() {
+      const q = (document.getElementById('topicSearch').value || '').toLowerCase();
+      const sf = document.getElementById('topicStatusFilter').value;
+      const items = db.topics.filter(t => {
+        const matchQ = (t.title + t.category + (t.notes || '') + (t.affiliate || '')).toLowerCase().includes(q);
+        const matchS = sf === 'all' || t.status === sf;
+        return matchQ && matchS;
+      }).sort((a, b) => {
+        const diff = parseDateTs(a.date) - parseDateTs(b.date);
+        if (diff !== 0) return diff;
+        return String(a.id || '').localeCompare(String(b.id || ''));
+      });
+
+      document.getElementById('topicsList').innerHTML = items.map(t => {
+        const isPub = t.status === 'published';
+        const isProg = t.status === 'in_progress';
+        const isSkip = t.status === 'skipped';
+        const cardCls = isPub
+          ? 'bg-emerald-950/60 border border-emerald-400/55 border-l-4 border-l-emerald-400 shadow-sm shadow-emerald-500/10'
+          : isProg
+          ? 'bg-amber-950/35 border border-amber-400/45 border-l-4 border-l-amber-400'
+          : isSkip
+          ? 'bg-slate-900/55 border border-slate-700/60 opacity-70'
+          : 'bg-navy-950/75 border border-slate-800';
+        const pillCls = isPub
+          ? 'bg-emerald-400/25 text-emerald-100 border-emerald-300/70 font-semibold'
+          : (STATUS_STYLE[t.status] || STATUS_STYLE.planned);
+        return `
+        <div class="p-3.5 rounded-xl flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 ${cardCls}">
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono ${isPub ? 'text-emerald-300' : 'text-slate-400'}">${esc(normalizeDateYMD(t.date))}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full border ${pillCls}">${isPub ? '✅ ' : ''}${esc(t.status)}</span>
+              <span class="text-[11px] ${isPub ? 'text-emerald-200/90' : 'text-cyanx'}">${esc(t.category || '-')}</span>
+            </div>
+            <div class="text-sm font-semibold ${isPub ? 'text-emerald-50' : ''}">${esc(t.title)}</div>
+            ${t.affiliate ? `<div class="text-xs ${isPub ? 'text-emerald-200/85' : 'text-goldx/90'}">🛒 ${esc(t.affiliate)}</div>` : ''}
+            ${t.notes ? `<div class="text-xs ${isPub ? 'text-emerald-200/75' : 'text-slate-400'}">${esc(t.notes)}</div>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="copyPrompt('${esc(t.title)}')" class="px-2.5 py-1.5 rounded-lg text-xs border border-goldx/40 text-goldx hover:bg-goldx/10">Copy</button>
+            <button onclick="openTopicModal('${esc(t.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs border border-slate-600 hover:border-cyanx">แก้</button>
+            <button onclick="deleteTopic('${esc(t.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs border border-rose-500/35 text-rose-300 hover:bg-rose-500/15">ลบ</button>
+          </div>
+        </div>
+      `;
+      }).join('') || '<div class="text-xs text-slate-400 py-4 text-center">ไม่พบหัวข้อตามเงื่อนไข</div>';
+    }
+
+    function renderMonetization() {
+      const meters = [
+        { name: 'YouTube YPP (ด่านแรก)', cur: db.channels.youtube.subs, goal: 500, unit: 'ซับ', note: '+ 3M วิว Shorts หรือ 3,000 ชม.', col: 'bg-rose-500' },
+        { name: 'Facebook Content Monetization', cur: db.channels.facebook.days_active, goal: 30, unit: 'วัน', note: 'เปิดเพจต่อเนื่อง + สถานะสีเขียว', col: 'bg-blue-500' },
+        { name: 'TikTok Shop Affiliate', cur: db.channels.tiktok.followers, goal: 1000, unit: 'ฟอล', note: 'หรือสมัคร Seller Center ได้ตั้งแต่ 0 ฟอล', col: 'bg-cyanx' },
+      ];
+      document.getElementById('monetizationMeters').innerHTML = meters.map(m => {
+        const pct = Math.min(100, Math.round((m.cur / m.goal) * 100));
+        return `
+          <div class="glass rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-semibold text-slate-200">${m.name}</div>
+            <div class="text-xl font-bold font-mono text-goldx">${m.cur.toLocaleString()} <span class="text-xs text-slate-400">/ ${m.goal.toLocaleString()} ${m.unit}</span></div>
+            <div class="w-full h-2.5 rounded-full bg-navy-950 overflow-hidden"><div class="h-full ${m.col} rounded-full" style="width:${Math.max(3, pct)}%"></div></div>
+            <div class="text-[11px] text-slate-400">${m.note}</div>
+          </div>`;
+      }).join('');
+
+      const done = db.monetization.filter(m => m.status === 'done').length;
+      const pct = db.monetization.length ? Math.round((done / db.monetization.length) * 100) : 0;
+      document.getElementById('moneBadge').textContent = `${done}/${db.monetization.length} (${pct}%)`;
+
+      document.getElementById('moneList').innerHTML = db.monetization.map(m => `
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-navy-950/70 border border-slate-800 cursor-pointer hover:border-cyanx/40 transition">
+          <input type="checkbox" data-mid="${esc(m.id)}" ${m.status === 'done' ? 'checked' : ''} class="mone-cb mt-0.5 w-4 h-4 accent-cyanx shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono text-cyanx">${esc(m.phase)}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full border ${STATUS_STYLE[m.status] || STATUS_STYLE.todo}">${esc(m.platform)}</span>
+            </div>
+            <div class="text-sm mt-0.5 ${m.status === 'done' ? 'line-through text-slate-400' : 'text-slate-100'}">${esc(m.task)}</div>
+            ${m.notes ? `<div class="text-xs text-slate-400">${esc(m.notes)}</div>` : ''}
+          </div>
+        </label>
+      `).join('');
+
+      document.querySelectorAll('.mone-cb').forEach(cb => {
+        cb.addEventListener('change', async () => {
+          const item = db.monetization.find(x => x.id === cb.dataset.mid);
+          if (!item) return;
+          item.status = cb.checked ? 'done' : 'todo';
+          renderOverview(); renderMonetization();
+          if (isDbLive()) {
+            toast('กำลังบันทึกลง Google Sheet...');
+            const res = await dbPost({ action: 'toggle_monetization', id: item.id, status: item.status });
+            toast(res.ok ? 'บันทึกลง Google Sheet แล้ว ✅' : 'บันทึกพลาด: ' + (res.error || ''));
+          } else {
+            saveCache();
+          }
+        });
+      });
+    }
+
+    function renderAll() {
+      renderOverview();
+      renderVideos();
+      renderTopics();
+      renderMonetization();
+      switchTab(activeTab);
+    }
+
+    function openTopicModal(id = '') {
+      const m = document.getElementById('topicModal');
+      const existing = id ? db.topics.find(t => t.id === id) : null;
+      document.getElementById('modalTitle').textContent = existing ? 'แก้ไขหัวข้อ' : 'เพิ่มหัวข้อใหม่';
+      document.getElementById('fId').value = existing ? existing.id : '';
+      document.getElementById('fDate').value = existing ? normalizeDateYMD(existing.date) : new Date().toISOString().slice(0, 10);
+      document.getElementById('fStatus').value = existing ? existing.status : 'planned';
+      document.getElementById('fTitle').value = existing ? existing.title : '';
+      document.getElementById('fCategory').value = existing ? (existing.category || '') : '';
+      document.getElementById('fAffiliate').value = existing ? (existing.affiliate || '') : '';
+      document.getElementById('fNotes').value = existing ? (existing.notes || '') : '';
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeTopicModal() {
+      const m = document.getElementById('topicModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function openDbModal() {
+      const cfg = getDbCfg();
+      document.getElementById('fDbUrl').value = cfg.url || '';
+      document.getElementById('fDbKey').value = cfg.key || '';
+      const m = document.getElementById('dbModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeDbModal() {
+      const m = document.getElementById('dbModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    async function deleteTopic(id) {
+      if (!confirm('ลบหัวข้อนี้ใช่ไหม?')) return;
+      db.topics = db.topics.filter(t => t.id !== id);
+      renderAll();
+      if (isDbLive()) {
+        toast('กำลังลบจาก Google Sheet...');
+        const res = await dbPost({ action: 'delete_topic', id });
+        toast(res.ok ? 'ลบจาก Google Sheet แล้ว ✅' : 'ลบพลาด: ' + (res.error || ''));
+      } else {
+        saveCache();
+        toast('ลบแล้ว (Snapshot Mode)');
+      }
+    }
+
+    function copyPrompt(title) {
+      const msg = `สร้างคลิป EP ใหม่สไตล์น้องสมองเปิด×น้องสมองปิด หัวข้อ: ${title}`;
+      navigator.clipboard?.writeText(msg).then(() => toast('คัดลอก Prompt ไปสั่ง Antigravity แล้ว!'));
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('videoSearch').addEventListener('input', renderVideos);
+    document.getElementById('topicSearch').addEventListener('input', renderTopics);
+    document.getElementById('topicStatusFilter').addEventListener('change', renderTopics);
+    document.getElementById('addTopicBtn').addEventListener('click', () => openTopicModal());
+    document.getElementById('closeModalBtn').addEventListener('click', closeTopicModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeTopicModal);
+    document.getElementById('dbConfigBtn').addEventListener('click', openDbModal);
+    document.getElementById('closeDbModalBtn').addEventListener('click', closeDbModal);
+    document.getElementById('cancelDbModalBtn').addEventListener('click', closeDbModal);
+    document.getElementById('refreshBtn').addEventListener('click', () => loadData(true));
+
+    document.getElementById('dbForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setDbCfg(document.getElementById('fDbUrl').value, document.getElementById('fDbKey').value);
+      closeDbModal();
+      await loadData(true);
+    });
+
+    document.getElementById('disconnectDbBtn').addEventListener('click', async () => {
+      localStorage.removeItem(DB_CFG_KEY);
+      closeDbModal();
+      await loadData(true);
+    });
+
+    document.getElementById('topicForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('fId').value;
+      const obj = {
+        id: id || ('T' + String(Date.now()).slice(-4)),
+        date: document.getElementById('fDate').value,
+        status: document.getElementById('fStatus').value,
+        title: document.getElementById('fTitle').value.trim(),
+        category: document.getElementById('fCategory').value.trim(),
+        affiliate: document.getElementById('fAffiliate').value.trim(),
+        notes: document.getElementById('fNotes').value.trim(),
+      };
+      if (id) {
+        db.topics = db.topics.map(t => t.id === id ? obj : t);
+      } else {
+        db.topics.push(obj);
+      }
+      closeTopicModal(); renderAll();
+      if (isDbLive()) {
+        toast('กำลังบันทึกลง Google Sheet...');
+        const res = await dbPost({ action: 'upsert_topic', topic: obj });
+        toast(res.ok ? 'บันทึกลง Google Sheet แล้ว ✅' : 'บันทึกพลาด: ' + (res.error || ''));
+      } else {
+        saveCache();
+        toast('บันทึกในเครื่องแล้ว (ยังไม่ได้เชื่อม Google Sheet DB)');
+      }
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const cols = ['id', 'date', 'title', 'category', 'status', 'affiliate', 'notes'];
+      const escCsv = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = [cols.join(','), ...db.topics.map(t => cols.map(c => escCsv(t[c])).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'samongperd_topic_queue.csv';
+      a.click();
+      toast('Export CSV แล้ว!');
+    });
+
+    document.getElementById('exportAllBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+      a.download = 'samongperd_dashboard_backup.json';
+      a.click();
+      toast('Export JSON สำรองแล้ว!');
+    });
+
+    loadData(false);
+  </script>
+</body>
+</html>
