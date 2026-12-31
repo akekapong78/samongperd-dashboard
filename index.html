@@ -267,6 +267,7 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full text-xs font-semibold bg-goldx text-navy-950 shadow-xl opacity-0 pointer-events-none transition-opacity z-50"></div>
 
   <script>
+    const DEFAULT_DB_URL = 'https://script.google.com/macros/s/AKfycbyJYRyfgWWREVFN1x-pBKZLCIqTIKMixlFOIs5HAXiKisH6Vj3QskRkdqI8gt4PDkV-CQ/exec';
     const DB_CFG_KEY = 'samongperd_db_cfg_v1';
     const LS_CACHE_KEY = 'samongperd_dashboard_v1';
     let db = null;
@@ -283,11 +284,19 @@
     };
 
     function getDbCfg() {
-      try { return JSON.parse(localStorage.getItem(DB_CFG_KEY) || '{}'); } catch (e) { return {}; }
+      try {
+        const raw = localStorage.getItem(DB_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.disabled) return { url: '', key: '' };
+          if (parsed.url) return { url: parsed.url, key: parsed.key || '' };
+        }
+      } catch (e) {}
+      return { url: DEFAULT_DB_URL, key: '' };
     }
 
     function setDbCfg(url, key) {
-      localStorage.setItem(DB_CFG_KEY, JSON.stringify({ url: (url || '').trim(), key: (key || '').trim() }));
+      localStorage.setItem(DB_CFG_KEY, JSON.stringify({ url: (url || '').trim(), key: (key || '').trim(), disabled: false }));
     }
 
     function isDbLive() {
@@ -699,7 +708,7 @@
     });
 
     document.getElementById('disconnectDbBtn').addEventListener('click', async () => {
-      localStorage.removeItem(DB_CFG_KEY);
+      localStorage.setItem(DB_CFG_KEY, JSON.stringify({ url: '', key: '', disabled: true }));
       closeDbModal();
       await loadData(true);
     });
