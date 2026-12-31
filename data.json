@@ -3,7 +3,7 @@
   "handle": "@SamongPerd",
   "sheet_id": "1xfE8VDXWVaXftjxNCh_-3cXPwnEKcNdVh0e0Ln6PUig",
   "sheet_url": "https://docs.google.com/spreadsheets/d/1xfE8VDXWVaXftjxNCh_-3cXPwnEKcNdVh0e0Ln6PUig/edit",
-  "updated_at": "2026-12-31 14:24 TH",
+  "updated_at": "2026-12-31 17:20 TH",
   "channels": {
     "youtube": {
       "name": "สมองเปิด",
@@ -31,7 +31,7 @@
       "mode": "inbox",
       "followers": 0,
       "goal_followers": 1000,
-      "stats_sync": "tiktok_error:scope_not_authorized"
+      "stats_sync": "tiktok_exc:TikTok token refresh returned no access_token"
     }
   },
   "videos": [
@@ -41,8 +41,8 @@
       "title": "ทำไมไดโนเสาร์ถึงออกลูกเป็นไข่",
       "category": "วิทยาศาสตร์/ดึกดำบรรพ์",
       "yt_id": "eLCNa-GgGbE",
-      "yt_views": 4,
-      "yt_likes": 0,
+      "yt_views": 716,
+      "yt_likes": 19,
       "yt_comments": 0,
       "yt_status": "public",
       "yt_url": "https://youtube.com/shorts/eLCNa-GgGbE",
@@ -57,6 +57,29 @@
       "tt_status": "published",
       "tt_url": "https://www.tiktok.com/@samongperd/video/7725354487799483655",
       "tt_id": "7725354487799483655"
+    },
+    {
+      "ep": "EP02",
+      "date": "2026-12-31",
+      "title": "ชิ้นละ 20 แต่ 3 ชิ้น 50?! คนไทยตกเลขหรือแม่ค้าโคตรฉลาด",
+      "category": "บรรเทิง",
+      "yt_id": "LLzEAZEOEac",
+      "yt_views": 0,
+      "yt_likes": 0,
+      "yt_comments": 0,
+      "yt_status": "public",
+      "yt_url": "https://youtube.com/shorts/LLzEAZEOEac",
+      "fb_id": "2179326039379153",
+      "fb_views": 0,
+      "fb_likes": 0,
+      "fb_comments": 0,
+      "fb_status": "published",
+      "fb_url": "https://www.facebook.com/reel/2179326039379153",
+      "tt_views": 0,
+      "tt_likes": 0,
+      "tt_status": "reauth_required",
+      "tt_url": "",
+      "tt_id": ""
     }
   ],
   "topics": [
