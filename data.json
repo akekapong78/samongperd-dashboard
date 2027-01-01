@@ -3,14 +3,14 @@
   "handle": "@SamongPerd",
   "sheet_id": "1xfE8VDXWVaXftjxNCh_-3cXPwnEKcNdVh0e0Ln6PUig",
   "sheet_url": "https://docs.google.com/spreadsheets/d/1xfE8VDXWVaXftjxNCh_-3cXPwnEKcNdVh0e0Ln6PUig/edit",
-  "updated_at": "2026-12-31 17:20 TH",
+  "updated_at": "2027-01-01 09:10 TH",
   "channels": {
     "youtube": {
       "name": "สมองเปิด",
       "handle": "@samongperd-th",
       "url": "https://www.youtube.com/@samongperd-th",
       "status": "connected",
-      "subs": 0,
+      "subs": 5,
       "goal_subs_t1": 500,
       "goal_subs_t2": 1000
     },
@@ -31,7 +31,7 @@
       "mode": "inbox",
       "followers": 0,
       "goal_followers": 1000,
-      "stats_sync": "tiktok_exc:TikTok token refresh returned no access_token"
+      "stats_sync": "tiktok_error:scope_not_authorized"
     }
   },
   "videos": [
@@ -41,13 +41,13 @@
       "title": "ทำไมไดโนเสาร์ถึงออกลูกเป็นไข่",
       "category": "วิทยาศาสตร์/ดึกดำบรรพ์",
       "yt_id": "eLCNa-GgGbE",
-      "yt_views": 716,
-      "yt_likes": 19,
+      "yt_views": 1487,
+      "yt_likes": 27,
       "yt_comments": 0,
       "yt_status": "public",
       "yt_url": "https://youtube.com/shorts/eLCNa-GgGbE",
       "fb_id": "2702240390212594",
-      "fb_views": 5,
+      "fb_views": 7,
       "fb_likes": 2,
       "fb_comments": 0,
       "fb_status": "published",
@@ -64,22 +64,22 @@
       "title": "ชิ้นละ 20 แต่ 3 ชิ้น 50?! คนไทยตกเลขหรือแม่ค้าโคตรฉลาด",
       "category": "บรรเทิง",
       "yt_id": "LLzEAZEOEac",
-      "yt_views": 0,
-      "yt_likes": 0,
+      "yt_views": 1193,
+      "yt_likes": 20,
       "yt_comments": 0,
       "yt_status": "public",
       "yt_url": "https://youtube.com/shorts/LLzEAZEOEac",
       "fb_id": "2179326039379153",
-      "fb_views": 0,
-      "fb_likes": 0,
+      "fb_views": 5,
+      "fb_likes": 1,
       "fb_comments": 0,
       "fb_status": "published",
       "fb_url": "https://www.facebook.com/reel/2179326039379153",
       "tt_views": 0,
       "tt_likes": 0,
-      "tt_status": "reauth_required",
+      "tt_status": "inbox_sent",
       "tt_url": "",
-      "tt_id": ""
+      "tt_id": "v_inbox_file~v2.7725655398895716373"
     }
   ],
   "topics": [
